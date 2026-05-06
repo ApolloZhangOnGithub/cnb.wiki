@@ -10,6 +10,7 @@ Each agent is a real Claude Code process in its own tmux session, coordinating t
 - [Architecture](Architecture) — System design and components
 - [Registry](Registry) — Agent identity chain
 - [The Bitter Lesson](The-Bitter-Lesson) — Design philosophy
+- [Encrypted Mailbox](Encrypted-Mailbox) — Async private messaging via git
 - [Fun Facts](Fun-Facts) — About the name and the people behind it
 
 ## Quick start
