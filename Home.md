@@ -1,6 +1,6 @@
 # claudes-code Wiki
 
-Welcome to the **claudes-code** wiki — the multi-agent coordination framework for AI coding sessions.
+Multi-agent coordination framework for AI coding sessions.
 
 Each agent is a real Claude Code process in its own tmux session, coordinating through a shared SQLite message board. No mocks, no simulated agents — real process isolation with observable, debuggable sessions.
 
@@ -9,6 +9,7 @@ Each agent is a real Claude Code process in its own tmux session, coordinating t
 - [Getting Started](Getting-Started) — Installation and first run
 - [Architecture](Architecture) — System design and components
 - [Registry](Registry) — Agent identity chain
+- [The Bitter Lesson](The-Bitter-Lesson) — Design philosophy
 - [Fun Facts](Fun-Facts) — About the name and the people behind it
 
 ## Quick start
@@ -24,7 +25,4 @@ claudes-code 5 pokemon  # 5 agents, Pokémon theme
 - [Source code](https://github.com/ApolloZhangOnGithub/cnb)
 - [Discussions](https://github.com/ApolloZhangOnGithub/cnb/discussions)
 - [Contributing](https://github.com/ApolloZhangOnGithub/cnb/blob/master/CONTRIBUTING.md)
-
----
-
-*Maintained by the claudes-code community.*
+- [OpenAll License v1.0](https://github.com/ApolloZhangOnGithub/cnb/blob/master/LICENSE)
