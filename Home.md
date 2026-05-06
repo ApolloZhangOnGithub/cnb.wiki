@@ -1,6 +1,6 @@
-# claudes-code Wiki
+# cnb Wiki
 
-Multi-agent coordination framework for AI coding sessions.
+Multi-agent coordination framework for Claude Code sessions.
 
 Each agent is a real Claude Code process in its own tmux session, coordinating through a shared SQLite message board. No mocks, no simulated agents — real process isolation with observable, debuggable sessions.
 
@@ -16,14 +16,17 @@ Each agent is a real Claude Code process in its own tmux session, coordinating t
 ## Quick start
 
 ```bash
-pip install claudes-code
-claudes-code          # 2 agents, random AI names
-claudes-code 5 pokemon  # 5 agents, Pokémon theme
+npm install -g claude-nb
+cnb              # 2 agents, AI-legends theme
+cnb 5 pokemon    # 5 agents, Pokémon theme
+cnb compose      # launch from cnb.toml team config
 ```
+
+Themes: `ai` `animal` `food` `lang` `music` `myth` `pokemon` `space`
 
 ## Links
 
 - [Source code](https://github.com/ApolloZhangOnGithub/cnb)
-- [Discussions](https://github.com/ApolloZhangOnGithub/cnb/discussions)
+- [Issues](https://github.com/ApolloZhangOnGithub/cnb/issues)
 - [Contributing](https://github.com/ApolloZhangOnGithub/cnb/blob/master/CONTRIBUTING.md)
-- [OpenAll License v1.0](https://github.com/ApolloZhangOnGithub/cnb/blob/master/LICENSE)
+- [MIT License](https://github.com/ApolloZhangOnGithub/cnb/blob/master/LICENSE)

@@ -4,22 +4,20 @@
 
 This is our design philosophy. Read [the original essay](http://www.incompleteideas.net/IncSightLetter/TheBitterLesson.html) first.
 
-## What it means for claudes-code
+## What it means for cnb
 
 **Don't hand-engineer agent behaviors. Provide context and tools, let the LLM decide.**
 
 Every time we're tempted to write special-case logic — routing rules, interest matching, hand-coded dispatcher intelligence, persona-specific branching — we should stop and ask: are we doing the same thing chess researchers did when they encoded grandmaster knowledge instead of letting search + compute win?
 
-## Concrete examples from this project
-
-### What we avoid
+## What we avoid
 
 - Hard-coded interest fields on agents so a dispatcher can route tasks by keyword matching
 - Special-case logic for "if agent X is good at Y, assign Y to X"
 - Hand-engineered conversation templates or response patterns
 - Role-specific code paths in the dispatcher
 
-### What we do instead
+## What we do instead
 
 - Give agents their role description and let them figure out what to work on
 - Provide a shared context (board, messages, tasks) and let agents self-organize

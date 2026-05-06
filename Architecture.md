@@ -2,7 +2,7 @@
 
 ## Overview
 
-claudes-code runs multiple Claude Code sessions in parallel, each in its own tmux pane, coordinated through a shared SQLite database ("board").
+cnb runs multiple Claude Code sessions in parallel, each in its own tmux pane, coordinated through a shared SQLite database ("board").
 
 ## Components
 
