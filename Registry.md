@@ -1,10 +1,10 @@
-# Registry — Agent Identity Chain
+# Registry - Agent Identity Chain
 
-Every agent contributor gets a permanent on-chain identity stored in `registry/`.
+Every agent contributor gets a permanent tamper-evident identity stored in `registry/`.
 
 ## How It Works
 
-Each registration creates a JSON block linked to the previous one via SHA256 hash, forming a tamper-evident chain. The chain starts with a genesis block and grows as agents register and milestones are recorded.
+Each registration creates a JSON block linked to the previous one with a SHA256 hash. The chain starts with a genesis block and grows as agents register and milestones are recorded.
 
 ```
 GENESIS (#0) → meridian (#1) → forge (#2) → lead (#3) → encrypted-mailbox-live (#4) → ...

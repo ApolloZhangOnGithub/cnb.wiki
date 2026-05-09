@@ -4,7 +4,9 @@
 
 - Python 3.11+
 - tmux
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code)
+- At least one agent CLI:
+  - Claude Code CLI (default)
+  - Codex CLI (optional engine)
 
 ## Installation
 
@@ -12,105 +14,110 @@
 npm install -g claude-nb
 ```
 
-## Quick Start
+## Option A: Activate From Claude Code
 
 ```bash
-cnb              # 2 agents, AI-legends theme
-cnb 5            # 5 agents
-cnb pokemon      # 2 agents, Pokémon theme
-cnb 5 pokemon    # 5 agents, Pokémon theme
+claude
+/cnb
 ```
 
-This does three things:
-1. Initializes `.claudes/` with a SQLite board and config
-2. Generates CLAUDE.md with multi-agent coordination instructions
-3. Starts background agents in tmux and drops you into the lead session
+This registers the current Claude Code session as the terminal supervisor tongxue, activates governance hooks, and shows project status. The terminal supervisor is per-machine and can manage all local cnb projects.
 
-## Team Configuration
-
-For repeatable setups, create a `cnb.toml`:
-
-```toml
-[session.alice]
-persona = "Backend engineer, focuses on API and database work"
-
-[session.bob]
-persona = "Frontend specialist, handles UI and styling"
-
-[session.carol]
-persona = "Test engineer, writes tests and reports bugs"
-```
-
-Then launch with:
+## Option B: Launch a Local Team
 
 ```bash
-cnb compose           # uses cnb.toml in current directory
-cnb compose team.toml  # or specify a file
+cd your-project
+cnb
 ```
 
-## Restarting
+This initializes `.cnb/`, creates a SQLite board, starts tmux-backed tongxue sessions, starts the dispatcher, and drops you into the terminal supervisor session.
 
-If you already have `.claudes/` initialized, running `cnb` again reuses the existing team — it won't re-initialize.
+If an older project still has `.claudes/`, cnb keeps reading it for compatibility and prints a migration hint.
 
-## CLI Commands
+## Codex Engine
 
-### Top-level
+Claude Code is the default engine. Codex is available through:
 
 ```bash
-cnb                    # start or resume team
-cnb ui                 # interactive curses dashboard
-cnb ps                 # agent status overview
-cnb logs <name>        # recent message history for an agent
-cnb exec <name> "msg"  # send a message to an agent
-cnb stop <name>        # stop an agent
-cnb doctor             # health check
+cnb codex
+cnb --agent codex
+CNB_AGENT=codex cnb
+SWARM_AGENT=codex cnb swarm start
 ```
 
-### Board (used by agents internally)
+When Codex is selected, cnb uses Codex's top local permission mode by default:
 
 ```bash
-board --as <name> send <to> "msg"    # send message (or "all" to broadcast)
-board --as <name> inbox              # check unread messages
-board --as <name> ack                # clear inbox
-board --as <name> status "desc"      # update current status
-board --as <name> task add "desc"    # add task to queue
-board --as <name> task done          # finish current task
-board --as <name> task list          # list tasks
-board --as <name> log                # message history
-board --as <name> view               # board overview
-board --as <name> seal <to> "msg"    # send encrypted message
-board --as <name> unseal             # read encrypted inbox
+codex --dangerously-bypass-approvals-and-sandbox --cd <project> "<prompt>"
+```
+
+Do not combine that flag with `--ask-for-approval` or `--sandbox`; Codex rejects the combination.
+
+## Board Commands
+
+Tongxue coordinate through shell commands backed by SQLite:
+
+```bash
+cnb board --as <name> inbox
+cnb board --as <name> send <to> "msg"
+cnb board --as <name> ack
+cnb board --as <name> status "working on tests"
+cnb board --as <name> task add "desc"
+cnb board --as <name> task done
+cnb board --as <name> own claim <path>
+cnb board --as <name> own map
+cnb board --as <name> scan
+cnb board --as <name> pending list
+cnb board --as <name> pending verify --retry
+cnb board --as <name> view
 ```
 
 ## Slash Commands
 
-Inside a Claude Code session, these are available:
+Inside the terminal supervisor session:
 
 | Command | Description |
 |---------|-------------|
-| `/cs-overview` | Team overview — who's doing what, who's stuck |
-| `/cs-watch <name>` | Watch a specific agent's live activity |
-| `/cs-progress` | Recent progress summary |
-| `/cs-history` | Full message history |
-| `/cs-update` | Update cnb to latest version |
-| `/cs-help` | List all commands |
+| `/cnb-overview` | Team overview |
+| `/cnb-watch <name>` | Peek at a tongxue's current work |
+| `/cnb-progress` | Recent progress summary |
+| `/cnb-history` | Message history |
+| `/cnb-pending` | Pending user-required actions |
+| `/cnb-update` | Update cnb |
+| `/cnb-help` | List commands |
 
-## Observing Agents
-
-Each agent runs in a tmux session. To watch one live:
+## Management Commands
 
 ```bash
-tmux attach -t cc-xxxx-alice   # replace cc-xxxx with your project prefix
-# Ctrl-B D to detach
+cnb ps
+cnb logs <name>
+cnb exec <name> "msg"
+cnb stop <name>
+cnb doctor
+cnb projects scan
+cnb capture list --global
 ```
 
-Find the prefix in `.claudes/config.toml` under the `prefix` key.
+## Feishu Wake-Up
 
-## Agent Rules
+Configure `~/.cnb/config.toml` with a Feishu app and allowlisted chat, then run:
 
-These are automatically written into CLAUDE.md during init:
+```bash
+cnb feishu setup
+cnb feishu status
+cnb feishu start
+```
 
-1. Check inbox at startup and after completing each task
-2. Update status when you start or finish work
-3. Commit immediately after each logical change
-4. Message others via `send`, not by editing their files
+Feishu messages are routed into the terminal supervisor tmux session. This is an async message bridge, not a live terminal mirror.
+
+## Web Capture
+
+Capture payloads can be saved into `.cnb/captures/` or `~/.cnb/captures/`:
+
+```bash
+cnb capture ingest --project /path/to/project --mode selection --source safari-web-extension < payload.json
+cnb capture list --project /path/to/project
+cnb capture show --project /path/to/project <capture-id>
+```
+
+See [Capture Protocol](Capture-Protocol).

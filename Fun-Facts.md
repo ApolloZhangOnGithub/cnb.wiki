@@ -34,4 +34,4 @@ An unsung genius in her own right.
 
 ---
 
-*Not 吹牛逼.*
+*Not 吹牛逼 (chui niu bi): not bragging.*

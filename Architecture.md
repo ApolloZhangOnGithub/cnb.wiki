@@ -2,56 +2,70 @@
 
 ## Overview
 
-cnb runs multiple Claude Code sessions in parallel, each in its own tmux pane, coordinated through a shared SQLite database ("board").
+cnb is a local orchestration layer for real agent CLI sessions. It does not simulate agents and does not route every coordination event through an LLM. It stores coordination state in SQLite and uses tmux for process isolation.
 
-## Components
-
-```
-┌─────────────────────────────────────────────┐
-│                  User (Boss)                 │
-└─────────────────┬───────────────────────────┘
-                  │ /cs-* commands
-┌─────────────────▼───────────────────────────┐
-│              Lead Agent                      │
-│         (Claude Code session)                │
-└─────────────────┬───────────────────────────┘
-                  │ board send / task assign
-        ┌─────────┼─────────┐
-        ▼         ▼         ▼
-┌──────────┐ ┌──────────┐ ┌──────────┐
-│ Agent A  │ │ Agent B  │ │ Agent C  │
-│  (tmux)  │ │  (tmux)  │ │  (tmux)  │
-└────┬─────┘ └────┬─────┘ └────┬─────┘
-     │             │             │
-     └─────────────┼─────────────┘
-                   ▼
-         ┌──────────────────┐
-         │   board.db       │
-         │   (SQLite)       │
-         └──────────────────┘
+```text
+User / Feishu / local terminal
+          |
+          v
+Terminal supervisor tongxue
+          |
+          | board commands / task assignment / status summary
+          v
+.cnb/board.db  <---- dispatcher health checks and nudges
+          |
+          v
+Background tongxue in tmux sessions
 ```
 
-## Key Files
+## Core Components
+
+| Component | Purpose |
+|-----------|---------|
+| Terminal supervisor tongxue | User-facing session for a machine. It reports status, receives wake-up messages, and coordinates local projects. |
+| Project tongxue | Claude Code or Codex sessions assigned to a project. |
+| Board | SQLite database under `.cnb/board.db` for messages, inbox, tasks, bugs, pending actions, ownership, and status. |
+| Dispatcher | Background process that monitors liveness, nudges idle sessions, and runs concerns. |
+| tmux backend | Local process isolation and observability. |
+| Global registry | `~/.cnb/` project list and shared credential status. |
+| Web capture store | `.cnb/captures/` or `~/.cnb/captures/` artifacts for user-authorized page/app captures. |
+
+## Important Paths
 
 | Path | Purpose |
 |------|---------|
-| `bin/swarm` | Start/stop agent sessions |
-| `bin/board` | Message passing and coordination |
-| `bin/dispatcher` | Keepalive, health monitoring, inbox nudging |
-| `.claudes/board.db` | Shared state (messages, tasks, bugs) |
-| `.claudes/sessions/*.md` | Per-agent session state |
-| `.claudes/config.toml` | Team configuration |
+| `.cnb/config.toml` | Project config and session list |
+| `.cnb/board.db` | SQLite source of truth |
+| `.cnb/sessions/*.md` | Session notes and status artifacts |
+| `.cnb/dailies/` | Shift and daily reports |
+| `.cnb/captures/<id>/` | Capture artifacts |
+| `~/.cnb/projects.json` | Global project registry |
+| `~/.cnb/config.toml` | Machine-level config such as Feishu bridge settings |
 
-## Communication Flow
+Legacy `.claudes/` directories are still supported for compatibility, but new projects initialize to `.cnb/`.
 
-1. **board send** — writes message to SQLite + updates session .md
-2. **dispatcher/FileWatcher** — detects file change via kqueue
-3. **InboxNudger** — sends keystrokes to agent's tmux pane
-4. **Agent** — reads inbox, processes, responds
+## Data Flow
+
+1. A tongxue sends a message or updates state with `cnb board --as <name> ...`.
+2. The command writes to SQLite directly.
+3. Dispatcher and board views read from SQLite and tmux, not from model transcripts.
+4. A recipient tongxue checks `inbox` or is nudged in its tmux session.
+5. Daily reports, shutdown reports, and captures persist local artifacts for future sessions.
+
+## Ownership
+
+Ownership currently has a simple implementation:
+
+- file owner lookup uses longest path-prefix matching;
+- issue scan matches ownership patterns in issue title/body;
+- CI failure routing is still broad.
+
+This is enough for local accountability but not yet a mature intelligent routing system. Improving routing evidence, confidence, and fallback is tracked in issue #87.
 
 ## Design Principles
 
-- **Real process isolation** — each agent is a full Claude Code session, not a function call
-- **SQLite as truth** — all coordination state in one DB, no distributed consensus needed
-- **tmux as container** — lightweight, observable, debuggable with `tmux attach`
-- **No LLM for orchestration** — dispatcher is pure Python, doesn't burn tokens
+- **Local-first**: no hosted cnb service is required.
+- **SQLite as truth**: durable coordination lives in a local database.
+- **tmux as container**: sessions are observable and recoverable.
+- **Commands before prompts**: coordination operations should be structured shell commands whenever possible.
+- **Human-supervised autonomy**: cnb helps owners keep continuity, but it is not yet unattended.
