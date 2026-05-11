@@ -1,5 +1,7 @@
 # Capture Protocol
 
+[中文版](Capture-Protocol-zh)
+
 cnb accepts user-authorized browser and app captures through a small JSON protocol. Browser collectors live outside cnb. cnb receives payloads, writes local artifacts, redacts common secrets, and can notify a project board.
 
 ## Boundary

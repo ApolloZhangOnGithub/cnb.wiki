@@ -1,6 +1,6 @@
 # Skills
 
-[中文版](Skills‐zh)
+[中文版](Skills-zh)
 
 The CNB skill ecosystem.
 

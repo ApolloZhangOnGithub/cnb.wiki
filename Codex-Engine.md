@@ -1,5 +1,7 @@
 # Codex Engine
 
+[中文版](Codex-Engine-zh)
+
 cnb can run Claude Code by default or Codex as a second engine.
 
 ## Launch Forms

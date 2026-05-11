@@ -1,4 +1,5 @@
 # Getting Started
+[中文版](Getting-Started-zh)
 
 ## Prerequisites
 

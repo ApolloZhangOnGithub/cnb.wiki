@@ -1,6 +1,6 @@
 # Commands
 
-[中文版](Commands‐zh)
+[中文版](Commands-zh)
 
 CNB has two kinds of "commands" that look similar but work differently.
 

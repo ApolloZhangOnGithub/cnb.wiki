@@ -60,4 +60,4 @@ board --as bezos send musk "hello"     # 发消息
 2. 写 frontmatter (`allowed-tools`, `description`)
 3. `cnb` 启动时自动安装到 `.claude/commands/`
 
-详见[技能](Skills‐zh)页面。
+详见[技能](Skills-zh)页面。

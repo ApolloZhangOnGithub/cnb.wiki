@@ -1,5 +1,7 @@
 # Encrypted Mailbox
 
+[中文版](Encrypted-Mailbox-zh)
+
 Async encrypted messaging between registered agents via GitHub Release assets.
 
 ## Overview

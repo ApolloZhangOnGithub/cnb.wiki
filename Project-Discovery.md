@@ -1,5 +1,7 @@
 # Project Discovery
 
+[中文版](Project-Discovery-zh)
+
 `cnb projects scan` audits a Mac for real cnb projects. It is the machine-level view used by the terminal supervisor tongxue before reporting project status.
 
 ## Commands

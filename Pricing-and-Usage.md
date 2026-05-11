@@ -1,4 +1,5 @@
 # Pricing and Usage
+[中文版](Pricing-and-Usage-zh)
 
 cnb is local orchestration software. It does not bill per message, per tongxue, or per project. Costs come from the agent engine underneath cnb, plus any external service the agents call.
 

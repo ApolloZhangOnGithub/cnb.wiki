@@ -1,19 +1,20 @@
 # cnb Wiki
+[中文版](Home-zh)
 
 cnb (claude-nb) — project ownership layer for LLM teams.
 
 ## Start Here
 
-- **[Commands](Commands)** ([中文](Commands‐zh)) — Slash commands vs terminal `cnb`, two-tier architecture
-- **[Skills](Skills)** ([中文](Skills‐zh)) — Skill ecosystem, registry, custom command development
+- **[Commands](Commands)** ([中文](Commands-zh)) — Slash commands vs terminal `cnb`, two-tier architecture
+- **[Skills](Skills)** ([中文](Skills-zh)) — Skill ecosystem, registry, custom command development
 - [Getting Started](Getting-Started) — Install, first run, engines
 
 ## Pages
 
 | Page | Content |
 |------|---------|
-| [Commands](Commands) ([中文](Commands‐zh)) | Slash commands vs terminal, cnb/cnbx two-tier architecture |
-| [Skills](Skills) ([中文](Skills‐zh)) | Skill ecosystem, registry, custom command development |
+| [Commands](Commands) ([中文](Commands-zh)) | Slash commands vs terminal, cnb/cnbx two-tier architecture |
+| [Skills](Skills) ([中文](Skills-zh)) | Skill ecosystem, registry, custom command development |
 | [Getting Started](Getting-Started) | Install, first run, engines, and command basics |
 | [Architecture](Architecture) | Board, dispatcher, tmux, and local state |
 | [Roadmap](Roadmap) | Current priorities and active issue map |

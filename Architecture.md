@@ -1,4 +1,5 @@
 # Architecture
+[中文版](Architecture-zh)
 
 ## Overview
 

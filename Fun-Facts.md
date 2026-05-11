@@ -1,4 +1,5 @@
 # Fun Facts
+[中文版](Fun-Facts-zh)
 
 ## The Name
 

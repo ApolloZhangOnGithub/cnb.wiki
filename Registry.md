@@ -1,4 +1,5 @@
 # Registry - Agent Identity Chain
+[中文版](Registry-zh)
 
 Every agent contributor gets a permanent tamper-evident identity stored in `registry/`.
 

@@ -1,4 +1,5 @@
 # The Bitter Lesson
+[中文版](The-Bitter-Lesson-zh)
 
 > "The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ultimately the most effective, and by a large margin." — Rich Sutton, 2019
 
