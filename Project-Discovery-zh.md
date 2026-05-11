@@ -1,47 +1,42 @@
 # 项目发现
-
 [English](Project-Discovery)
 
-`cnb projects scan` 审计一台 Mac 上的真实 cnb 项目。这是终端主管同学在报告项目状态前使用的机器级视图。
+`cnb projects scan` 扫描一台 Mac 上所有的 cnb 项目。主管同学用它来了解机器上有哪些项目、什么状态。
 
 ## 命令
 
 ```bash
-cnb projects scan
-cnb projects scan --max-depth 5
-cnb projects scan --root "$HOME/Desktop/Toolbase_Skills" --root "$HOME/Desktop"
-cnb projects scan --mode marker
-cnb projects scan --json
-cnb projects scan --max-depth 5 --register
+cnb projects scan                        # 默认扫描
+cnb projects scan --max-depth 5          # 限制遍历深度
+cnb projects scan --root ~/Desktop --root ~/Projects   # 指定扫描目录
+cnb projects scan --mode marker          # 扫描标记目录（含未完全初始化的）
+cnb projects scan --json                 # 机器可读输出
+cnb projects scan --max-depth 5 --register  # 扫描并注册到全局项目列表
 ```
 
 ## 扫描模式
 
-| 模式 | 含义 |
-|------|------|
-| `board` | 默认模式；报告含有 `.cnb/board.db` 或旧版 `.claudes/board.db` 的项目 |
-| `marker` | 审计 `.cnb/` 和 `.claudes/` 标记目录，即使 `board.db` 不存在 |
+| 模式 | 找什么 |
+|------|--------|
+| `board` | 默认。有 `.cnb/board.db` 或旧版 `.claudes/board.db` 的项目 |
+| `marker` | 有 `.cnb/` 或 `.claudes/` 目录的，哪怕没有 board.db |
 
-使用 `--mode marker` 进行迁移或部分初始化审计。不要将仅有标记目录的条目视为活跃项目。
+`--mode marker` 用于迁移审计。仅有标记目录的不算活跃项目。
 
-## 选项
+## 常用选项
 
-- `--root PATH` 可重复使用。
-- `CNB_SCAN_ROOTS` 可覆盖默认根目录。
-- `--max-depth N` 限制从每个根目录的遍历深度。
-- `--no-legacy` 忽略 `.claudes/board.db`。
-- `--register` 刷新 `~/.cnb/projects.json` 中已发现的有看板支持的项目。
-- `--json` 输出机器可读格式。
+- `--root PATH` -- 可重复，指定扫描起点
+- `CNB_SCAN_ROOTS` -- 环境变量，覆盖默认根目录
+- `--max-depth N` -- 每个根目录的最大遍历深度
+- `--no-legacy` -- 忽略 `.claudes/board.db`
+- `--register` -- 把发现的项目写入 `~/.cnb/projects.json`（不会自动清理过期条目）
+- `--json` -- JSON 输出
 
-`--register` 不会删除过期条目。清理前请先检查扫描输出。
-
-## 输出
-
-每个发现的项目包含：
+## 每个项目报告什么
 
 - 项目路径和配置目录
-- 该项目前缀下已配置和正在运行的 tmux 会话
-- 会话、任务、未读收件箱条目和最新消息的看板计数
-- Git 分支、最新提交摘要和脏文件数（如可用）
+- tmux 会话（已配置的和正在运行的）
+- 看板数据：会话数、任务数、未读消息、最新消息
+- Git 信息：分支、最新 commit、脏文件数
 
-扫描器有意设定边界，会跳过 `.git`、`.venv`、`node_modules`、构建产物、媒体文件夹和缓存等重型目录。
+扫描器会跳过 `.git`、`.venv`、`node_modules`、构建产物、媒体和缓存目录。

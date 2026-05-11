@@ -3,78 +3,61 @@
 
 最后更新：2026-05-10
 
-cnb 围绕所有权组织。路线图按组织优先级排序，而非按实现难度。
+cnb 围绕所有权来组织开发。这不是一份按难度排的功能清单，而是按组织优先级排序的工作方向。
 
-## 管理原则
+## 当前焦点：角色拆分
 
-1. 组织结构先于功能开发。
-2. 基础设施需要明确的负责人。
-3. 研究假说与执行积压分开管理。
-4. 一个问题只对应一个 issue。
-5. 运营故障需要负责人和修复方案，而非冗长的设计讨论。
+现在最重要的一件事是把 lead 角色拆成两个独立角色（[#64](https://github.com/ApolloZhangOnGithub/cnb/issues/64)）：
 
-## 最高优先级：角色定义
+- **终端主管同学**：按机器分配，面向用户，接收外部消息，汇报状态
+- **项目负责同学**：按仓库分配，负责项目级团队管理和交付
 
-lead 角色正在拆分为：
+这个拆分阻塞了多项所有权、通信和调度决策，是当前路线图的关键路径。
 
-- 终端主管同学：按机器分配，面向用户，接收唤醒消息，汇报状态，协调本地项目
-- 项目负责同学：按仓库分配，负责项目级团队管理和交付
+## 所有权体系
 
-这阻塞了多项所有权、通信和调度决策。详见 issue #64。
+所有权是 cnb 的核心，正在分阶段建设：
 
-## 所有权生命周期
+- **注册与自治**（[#45](https://github.com/ApolloZhangOnGithub/cnb/issues/45)）——核心命令已完成，文档和边缘情况待补
+- **交接机制**（[#49](https://github.com/ApolloZhangOnGithub/cnb/issues/49)）——正在开发转移、孤儿检测、离职和兜底方案
+- **路由准确性**（[#87](https://github.com/ApolloZhangOnGithub/cnb/issues/87)）——目前路由还很粗放，需要引入置信度和冲突处理
+- **自适应扩展**（[#30](https://github.com/ApolloZhangOnGithub/cnb/issues/30)）——等利用率数据积累后再制定规则
 
-| 领域 | 状态 |
-|------|------|
-| 所有权注册与自治 (#45) | 核心命令已完成；文档、集成测试和边缘情况仍待处理 |
-| 所有权交接 (#49) | 正在活跃开发转移、孤儿检测、离职和兜底方案 |
-| 所有权路由准确性 (#87) | 需要路由证据、置信度、冲突处理和低置信度兜底 |
-| 所有权保护与适应 (#30) | 需要利用率和吞吐量数据才能制定自适应扩展规则 |
+## 运营基础设施
 
-当前路由被有意描述为早期阶段：文件所有者查找使用最长路径前缀匹配，issue 扫描检查标题/正文中的所有权模式，CI 故障路由范围较广。
+这些事不需要讨论，需要有人认领并执行：
 
-## 运营基础
+- [#48](https://github.com/ApolloZhangOnGithub/cnb/issues/48) 基础设施负责人
+- [#60](https://github.com/ApolloZhangOnGithub/cnb/issues/60) 私钥存储和 `.gitignore` 规则
+- [#67](https://github.com/ApolloZhangOnGithub/cnb/issues/67) pytest 隔离
+- [#73](https://github.com/ApolloZhangOnGithub/cnb/issues/73) sync-issues 工作流修复
+- [#74](https://github.com/ApolloZhangOnGithub/cnb/issues/74) 脏工作树和过时 PR 清理
+- [#39](https://github.com/ApolloZhangOnGithub/cnb/issues/39) `.claudes/` 到 `.cnb/` 迁移
+- [#43](https://github.com/ApolloZhangOnGithub/cnb/issues/43) 更新检查
+- [#56](https://github.com/ApolloZhangOnGithub/cnb/issues/56) wiki 维护
 
-以下事项需要明确的负责人和定期执行：
+## 下一步：扩展能力
 
-- #48 基础设施负责人
-- #60 私钥存储和忽略规则
-- #67 pytest-randomly 隔离
-- #73 sync-issues 工作流修复
-- #74 脏工作树和过时 PR 的维护清扫
-- #39 `.claudes/` 到 `.cnb/` 路径清理
-- #43 更新检查
-- #56 wiki 维护
+核心稳定之后要做的事：
 
-## 扩展准备
+- [#34](https://github.com/ApolloZhangOnGithub/cnb/issues/34) 待处理操作队列——让用户干预循环更顺畅
+- [#75](https://github.com/ApolloZhangOnGithub/cnb/issues/75) 只读看板视图——不用模拟会话就能看状态
+- [#41](https://github.com/ApolloZhangOnGithub/cnb/issues/41) 自动关闭流程
+- [#42](https://github.com/ApolloZhangOnGithub/cnb/issues/42) 全局仪表盘（`~/.cnb/`）
+- [#47](https://github.com/ApolloZhangOnGithub/cnb/issues/47) 跨项目身份
+- [#46](https://github.com/ApolloZhangOnGithub/cnb/issues/46) 任务功能使用研究
 
-| Issue | 方向 |
-|-------|------|
-| #34 | 用户干预循环的待处理操作队列 |
-| #75 | 无需模拟会话的只读看板视图 |
-| #41 | 自动关闭流程 |
-| #42 | 全局 `~/.cnb/` 仪表盘 |
-| #47 | 跨项目身份 |
-| #46 | 任务功能使用研究 |
+## 研究方向
 
-## 研究议程
+这些是假说，不是待办。只有核心所有权系统稳定后才值得投入：
 
-实验类 issue 不是执行积压。只有在核心所有权系统稳定后才应运行。
+- [#50](https://github.com/ApolloZhangOnGithub/cnb/issues/50) 模块所有权是否会降低全局理解？
+- [#51](https://github.com/ApolloZhangOnGithub/cnb/issues/51) 自主探索能否防止能力退化？
+- [#52](https://github.com/ApolloZhangOnGithub/cnb/issues/52) 跨项目沟通能否带来更好的视角？
+- [#53](https://github.com/ApolloZhangOnGithub/cnb/issues/53) 项目生命周期规则——何时归档、何时唤醒
+- [#54](https://github.com/ApolloZhangOnGithub/cnb/issues/54) 上下文健康——修剪和间隔复习
+- [#62](https://github.com/ApolloZhangOnGithub/cnb/issues/62) cnb 作为 LLM 行为研究平台
 
-| Issue | 假说 |
-|-------|------|
-| #50 | 模块所有权可能降低全局理解 |
-| #51 | 自主探索可能防止能力退化 |
-| #52 | 跨项目沟通可能带来更好的视角 |
-| #53 | 项目生命周期规则可以决定何时归档或唤醒项目 |
-| #54 | 上下文健康需要修剪和间隔复习 |
-| #62 | cnb 可以作为 LLM 行为研究平台 |
+## 远景
 
-## 长期方向
-
-- 跨机器传输
-- 知识即代码的共享
-- 定期团队反思
-- 托管/云端运营
-- 为每位同学提供独立的 GitHub App 身份
-- 资源分配与激励机制
+跨机器传输、知识共享、定期团队反思、托管/云端运营、独立 GitHub App 身份、资源分配与激励机制。这些目前只是方向，没有具体时间表。

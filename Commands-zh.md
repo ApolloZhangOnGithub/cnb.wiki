@@ -1,63 +1,73 @@
 # 命令
-
 [English](Commands)
 
-CNB 有两种"命令"形式，长得像但本质不同。
+cnb 有两种"命令"，入口不同，本质不同。
 
-## 快速区分
+## 一句话区分
 
-| | `/` 斜杠命令 | 终端 `cnb` 命令 |
+**`/` 命令**在 Claude Code 对话框里输入，说人话，Claude 帮你执行。
+**`cnb` 命令**在终端里输入，严格 CLI 语法，Shell 直接跑。
+
+| | 斜杠命令 | 终端命令 |
 |---|---|---|
-| **在哪里输入** | Claude Code 对话里 | 终端 (Terminal) |
-| **谁执行** | Claude (AI) 理解意图后执行 | Shell 直接运行 |
-| **语法** | 自然语言，人怎么说就怎么打 | 严格的 CLI 语法 |
-| **例子** | `/cnb-status`、`/cnb-model 切ds` | `cnb start`、`board --as bezos send` |
-| **本质** | Prompt snippet，告诉 Claude 做什么 | Bash/Python 程序 |
+| 输入位置 | Claude Code 对话 | Terminal |
+| 执行者 | Claude 理解意图后调用工具 | Shell 直接运行 |
+| 语法 | 自然语言 | CLI 参数 |
+| 例子 | `/cnb-model 切ds` | `cnb board --as bezos send musk "hello"` |
 
-## 斜杠命令 (`/cnb-*`)
+## 斜杠命令
 
-你在 Claude Code 里输入 `/cnb-status`，Claude 读入一段 prompt（来自 `.claude/commands/cnb-status.md`），理解你的意图，然后调用底层工具去执行。
+在 Claude Code 对话中输入 `/cnb-status`，Claude 加载一段 prompt，理解意图，调用底层工具执行。
 
-**不需要记参数** — 你可以说：
-- `/cnb-status` — 看团队状态
-- `/cnb-model 切ds` — 切换模型
-- `/cnb-watch musk` — 看 musk 在干嘛
+**说人话就行**：
 - `/cnb` — 全局体检
+- `/cnb-status` — 团队状态
+- `/cnb-model 切ds` — 切换到 Deepseek
+- `/cnb-watch musk` — musk 在干嘛
+- `/cnb-skills` — 看有哪些技能
 
-## 终端命令 (`cnb`)
+完整列表用 `/cnb-help` 自动扫描。
 
-在终端里跑的程序。用于启动 session、管理 board、发送消息等。
+## 终端命令
+
+在 Terminal 里运行的程序，用于启动团队、管理看板、发消息。
 
 ```bash
-cnb start                              # 启动团队 sessions
-cnb help                               # 查看帮助
-board --as bezos send musk "hello"     # 发消息
+cnb                    # 启动团队
+cnb ps                 # 看谁在线
+cnb logs musk          # 看消息历史
+cnb stop musk          # 停掉一个同学
+cnb doctor             # 环境检查
 ```
 
-## 两层架构
+看板操作：
 
-斜杠命令分两层：
+```bash
+cnb board --as <name> inbox           # 查收件箱
+cnb board --as <name> send <to> "msg" # 发消息
+cnb board --as <name> task add "desc" # 加任务
+cnb board --as <name> own map         # ownership 地图
+```
 
-| 层 | 调用方式 | 特点 |
-|---|---------|------|
-| **cnb-*** | `/cnb-status` | 自然语言 domain prompt，人用的 |
-| **cnbx-*** | `/cnbx-board overview` | 纯 CLI 透传，Claude 内部调用 |
+## 两层架构：cnb vs cnbx
 
-`cnb-*` 命令是给**人**读的 prompt，描述一个领域（模型管理、团队状态、配置）和 Claude 该怎么处理。Claude 理解后，调用 `cnbx-*` 命令去执行具体的 CLI 操作。
+斜杠命令内部分两层：
 
-### 为什么分两层？
+| 层 | 给谁用 | 风格 | 例子 |
+|---|--------|------|------|
+| `cnb-*` | 人 → Claude | 自然语言 prompt | `/cnb-status` |
+| `cnbx-*` | Claude → 程序 | 纯 CLI 透传 | `/cnbx-board overview` |
 
-- **人 → Claude**：需要上下文、需要判断、需要灵活理解。`/cnb-status` 知道什么时候该看 overview，什么时候该看 inbox
-- **Claude → 程序**：需要精确、可组合。`/cnbx-board overview` 永远只跑一个 board 命令，不掺杂解释
+**为什么分两层？**
 
-### 命令列表
+`/cnb-status` 是给人读的 prompt——它知道什么时候该看 overview，什么时候该看 inbox，根据你的意图灵活组合。
 
-运行 `/cnb-help` 查看当前所有可用命令（自动扫描）。
+`/cnbx-board overview` 是 Claude 内部调用的原子操作——永远只跑一个命令，精确可组合，没有判断逻辑。
 
-## 添加新命令
+用户说 `/cnb-status`，Claude 理解意图后可能同时调用 `/cnbx-board overview` + `/cnbx-board --as bezos inbox` + `/cnbx-board --as bezos view`，然后归纳出一份简洁报告。
 
-1. 在 `commands/` 目录创建 `.md` 文件
-2. 写 frontmatter (`allowed-tools`, `description`)
-3. `cnb` 启动时自动安装到 `.claude/commands/`
+## 自定义命令
+
+在 `commands/` 目录创建 `.md` 文件即可。`cnb` 启动时自动安装到 `.claude/commands/`。
 
 详见[技能](Skills-zh)页面。

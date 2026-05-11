@@ -1,60 +1,30 @@
 # 定价与用量
 [English](Pricing-and-Usage)
 
-cnb 是本地编排软件。它不按消息、按同学或按项目计费。成本来自 cnb 下层的 agent 引擎，以及 agent 调用的任何外部服务。
+cnb 本身免费。它是本地软件，不按消息、同学数量或项目数收费。
 
-## 你为什么付费
+真正花钱的是 cnb 底下跑的 agent 引擎——Claude Code 按 Anthropic 的套餐计费，Codex 按 OpenAI 的套餐计费。你用的外部服务（GitHub、CI、云服务等）也各自计费。cnb 只是在本地用 SQLite 和 tmux 做协调，这部分没有成本。
 
-| 层级 | 谁计费 | 备注 |
-|------|--------|------|
-| cnb 包 | cnb | 无托管计量。状态是本地 SQLite 和文件。 |
-| Claude Code 引擎 | Anthropic | 取决于 Claude Code 套餐、API 设置或组织账单。 |
-| Codex 引擎 | OpenAI | 取决于 ChatGPT 套餐、Codex 包含的用量、额外积分或 API key 账单。 |
-| 本地基础设施 | 你自己 | tmux、SQLite、本地磁盘、CPU 和网络。 |
-| 外部服务 | 各自的提供商 | GitHub、CI、云运行器、SaaS API 或 agent 调用的任何工具。 |
+## 什么操作花钱，什么不花钱
 
-cnb 的核心主张是：协调是廉价的，因为消息、任务、状态和所有权都存在于 shell 命令、SQLite、tmux 和文件中。底层的模型调用仍然是真实的用量。
+所有 board 命令（`inbox`、`send`、`status`、`task`、`view` 等）都是纯本地操作——直接读写 SQLite，不触发模型调用。调度器的健康检查、tmux 进程管理也一样。
 
-## 成本模型
+花钱的是同学们实际写代码、读文件、做分析时产生的模型调用。六个同学同时编码，大约就是六倍的模型用量。cnb 通过让同学各自独立工作（而不是每个人都读所有人的完整对话）来控制浪费。
 
-```text
-total usage =
-  sum(model usage from active tongxue)
-  + model usage from the terminal supervisor tongxue
-  + optional cloud/code-review/automation usage
-  + small LLM-visible coordination overhead
-```
+## 怎么省钱
 
-团队规模很重要。六个活跃的同学在同时编码时，大约会消耗六倍的模型容量。cnb 通过避免每个 agent 阅读其他所有 agent 完整对话记录的模式来减少浪费。
+几条实用建议：
 
-## 哪些操作不消耗模型
+- **控制团队规模**：所有权边界没理清之前，少开几个同学。
+- **用 board 命令代替转发**：不要让一个同学当消息中转站。
+- **别广播长上下文**：只发必要信息。
+- **停掉空闲同学**：`cnb stop <name>`，别让他们空转。
+- **低风险任务用便宜模型**：维护类工作不需要最贵的模型。
+- **跑大任务前后看看用量面板**：心里有数。
 
-以下操作是本地的，本身不会产生模型调用：
+## 提供商定价参考
 
-- `cnb board --as <name> inbox`
-- `send`、`ack`、`status`、`task`、`pending`、`own` 和 `view`
-- 调度器健康检查
-- SQLite 读写
-- tmux 进程检查
-- issue 文件和存储在磁盘上的本地报告
+定价随时会变，以官方为准：
 
-如果同学后续读取或总结这些内容，它们仍可能成为模型输入。
-
-## 成本控制
-
-- 在所有权边界清晰之前，保持团队规模较小。
-- 优先使用 board 命令，而不是让一个同学转发所有消息。
-- 避免向每个同学广播长上下文。
-- 使用任务文件、issue 文件和所有权地图作为持久上下文。
-- 对低风险维护工作使用成本较低的模型。
-- 停止空闲的同学，而不是让他们在循环中运行。
-- 在大规模运行前后检查提供商的用量仪表板。
-
-## 来源链接
-
-提供商的定价和套餐限制会变动。请以这些页面为准：
-
-- OpenAI Codex 定价: <https://developers.openai.com/codex/pricing>
-- OpenAI Codex 速度: <https://developers.openai.com/codex/speed>
-- OpenAI Codex 积分帮助: <https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-freegopluspro>
-- Anthropic Claude Code 成本: <https://docs.anthropic.com/en/docs/claude-code/costs>
+- [Claude Code 成本](https://docs.anthropic.com/en/docs/claude-code/costs)
+- [OpenAI Codex 定价](https://developers.openai.com/codex/pricing)
