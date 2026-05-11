@@ -1,77 +1,79 @@
-# Skills & Commands
+# Skills
 
-CNB 的技能生态系统。
+[中文版](Skills‐zh)
 
-## 技能类型
+The CNB skill ecosystem.
 
-| 类型 | 标签 | 安装方式 | 例子 |
-|------|------|---------|------|
-| CNB 内置 | `[内置]` | 随 cnb 自带 | `/cnb-status`, `/cnb-model` |
-| 飞书 (Lark) | `[需安装]` | `npm install -g @lark-ai/lark-cli` | `lark-base`, `lark-im` |
-| Claude Code 内置 | `[内置]` | Claude Code 自带 | `/init`, `/review` |
-| 源码工具 | `[源码]` | clone repo | B站下载器、字幕提取 |
+## Skill Types
 
-## 查看可用技能
+| Type | Tag | Install | Examples |
+|------|-----|---------|----------|
+| CNB built-in | `[built-in]` | Shipped with cnb | `/cnb-status`, `/cnb-model` |
+| Lark (Feishu) | `[install]` | `npm install -g @lark-ai/lark-cli` | `lark-base`, `lark-im` |
+| Claude Code built-in | `[built-in]` | Shipped with Claude Code | `/init`, `/review` |
+| Source tools | `[source]` | Clone repo | Video downloader, subtitle extraction |
 
-在 Claude Code 中输入 `/cnb-skills`，会列出所有已注册技能，按分类展示，标注安装状态。
+## Browse Available Skills
 
-## 注册新技能
+Type `/cnb-skills` in Claude Code to list all registered skills, grouped by category with install status.
 
-编辑 `registry/skills.yaml`，添加条目：
+## Register a New Skill
+
+Edit `registry/skills.yaml` and add an entry:
 
 ```yaml
 - name: my-skill
-  display: 我的技能
+  display: My Skill
   category: dev           # cnb | lark | media | dev | infra | builtin
   repo: https://github.com/xxx/yyy
-  desc: 一句话描述
+  desc: One-line description
   cmds:
     - /my-skill
 ```
 
-**category 分类：**
-- `cnb` — CNB 核心功能
-- `lark` — 飞书集成
-- `media` — 媒体处理
-- `dev` — 开发工具
-- `infra` — 基础设施
-- `builtin` — Claude Code 自带
+**Categories:**
+- `cnb` — CNB core functionality
+- `lark` — Feishu/Lark integration
+- `media` — Media processing
+- `dev` — Development tools
+- `infra` — Infrastructure
+- `builtin` — Claude Code built-in
 
-## 开发自定义命令
+## Developing Custom Commands
 
-自定义命令放在 `commands/` 目录：
+Custom commands live in the `commands/` directory:
 
 ```
 commands/
   my-command.md    →  /my-command
-  cnbx-my-tool.md  →  /cnbx-my-tool  (程序层)
+  cnbx-my-tool.md  →  /cnbx-my-tool  (program layer)
 ```
 
-### 文件格式
+### File Format
 
 ```markdown
 ---
-allowed-tools: Bash(...)        # 允许的工具
-description: 一句话描述          # 显示在 /cnb-help
-argument-hint: "<参数>"         # 可选
+allowed-tools: Bash(...)        # Permitted tools
+description: One-line summary   # Shown in /cnb-help
+argument-hint: "<args>"         # Optional
 ---
 
-这里写给 Claude 的指令。可以是自然语言，也可以用 `!` 前缀跑 shell 命令。
+Instructions for Claude. Can be natural language or `!`-prefixed shell commands.
 ```
 
-### 用户层 vs 程序层
+### User Layer vs Program Layer
 
-- **`cnb-*.md`**: 给 Claude 读的自然语言 prompt。描述领域知识 + 判断逻辑。
-- **`cnbx-*.md`**: 纯 `!` CLI 透传。一行命令，无判断。
+- **`cnb-*.md`**: Natural language prompts for Claude. Describe domain knowledge + judgment logic.
+- **`cnbx-*.md`**: Pure `!` CLI pass-through. One command, no interpretation.
 
-用户层命令调用程序层命令：`/cnb-status` → 调用 `/cnbx-board overview` + `/cnbx-board --as bezos inbox`
+User layer calls program layer: `/cnb-status` → calls `/cnbx-board overview` + `/cnbx-board --as bezos inbox`
 
-### 模板变量
+### Template Variables
 
-命令文件中的 `${ME}` 会在安装时替换为当前 session 名称。例如：
+`${ME}` in command files is replaced with the current session name at install time:
 
 ```markdown
 allowed-tools: Bash(board --as ${ME} inbox)
 ```
 
-安装到 `.claude/commands/` 后变为 `Bash(board --as bezos inbox)`。
+After installation to `.claude/commands/`, becomes `Bash(board --as bezos inbox)`.
